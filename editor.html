@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Editor</title>
+    <link rel="stylesheet" href="editor.css">
+</head>
+<body>
+    <div id="toolbar">
+        <button id="saveBtn">Save</button>
+        <button id="optionsBtn">Options</button>
+        <button id="saveProjectBtn">Save Project</button>
+        <button id="loadProjectBtn">Load Project</button>
+        <button id="newBtn">New</button>
+        <button id="deleteBtn" class="danger">Delete</button>
+        <div id="status">Ready</div>
+        
+        <div id="options-popup" class="hidden">
+            <div class="option-group">
+                <label for="export-type">Format:</label>
+                <select id="export-type">
+                    <option value="gif">GIF</option>
+                    <option value="mp4">MP4</option>
+                </select>
+            </div>
+            <div class="option-group" id="encoder-group" style="display: none;">
+                <label for="export-encoder">Encoder:</label>
+                <select id="export-encoder">
+                    <option value="browser">Browser (WebM/VP9)</option>
+                    <option value="ffmpeg">FFmpeg (H.264)</option>
+                </select>
+            </div>
+            <div class="option-group">
+                <label for="export-quality">Quality:</label>
+                <select id="export-quality">
+                    <option value="1">Ultra</option>
+                    <option value="5">High</option>
+                    <option value="10" selected>Normal</option>
+                    <option value="20">Low</option>
+                    <option value="30">Worse</option>
+                    <option value="50">Pretty Bad</option>
+                </select>
+            </div>
+        </div>
+    </div>
+    <div id="preview-container">
+        <img id="preview-image" src="" alt="Preview">
+    </div>
+    <div id="playback-controls">
+        <div class="playback-spacer"></div>
+        <div class="playback-buttons">
+            <button id="btnFirst" title="First Frame">|<</button>
+            <button id="btnPrev" title="Previous Frame"><</button>
+            <button id="btnPlayPause" title="Play/Pause">Play</button>
+            <button id="btnNext" title="Next Frame">></button>
+            <button id="btnLast" title="Last Frame">>|</button>
+        </div>
+        <div class="playback-options">
+            <div class="control-group">
+                <label for="play-speed" title="Playback Speed">x</label>
+                <input type="number" id="play-speed" value="1" step="0.1" min="0.1" max="5" style="width: 40px;">
+            </div>
+            <div class="control-group toggle-group">
+                <label class="switch" title="Loop Playback">
+                    <input type="checkbox" id="play-loop" checked>
+                    <span class="slider"></span>
+                </label>
+                <span class="toggle-label">Loop</span>
+            </div>
+        </div>
+    </div>
+    <div id="timeline">
+        <!-- Thumbnails go here -->
+    </div>
+    <script src="editor.js"></script>
+</body>
+</html>

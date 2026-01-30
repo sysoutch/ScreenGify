@@ -1,0 +1,100 @@
+body {
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: transparent; /* Essential for transparent window */
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    border: 2px solid #ff4757; /* The recording frame */
+    box-sizing: border-box;
+}
+
+#content-area {
+    flex: 1;
+    background-color: rgba(255, 255, 255, 0.01); /* Almost transparent, needed for drag? */
+    /* actually we want it fully transparent to see behind. 
+       We will handle mouse events in JS to allow click-through */
+    cursor: crosshair;
+}
+
+#controls {
+    height: 40px;
+    background-color: #2f3542;
+    display: flex;
+    align-items: center;
+    padding: 0 10px;
+    -webkit-app-region: no-drag; /* We handle dragging manually now */
+    cursor: grab;
+}
+
+#controls:active {
+    cursor: grabbing;
+}
+
+button {
+    -webkit-app-region: no-drag;
+    background-color: #ff4757;
+    color: white;
+    border: none;
+    padding: 5px 15px;
+    margin-right: 10px;
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+button:hover {
+    background-color: #ff6b81;
+}
+
+button:disabled {
+    background-color: #57606f;
+    cursor: not-allowed;
+}
+
+input {
+    -webkit-app-region: no-drag;
+    width: 50px;
+    padding: 3px;
+    margin-right: 10px;
+}
+
+label {
+    color: white;
+    margin-right: 5px;
+    font-size: 12px;
+}
+
+#status {
+    color: #dfe4ea;
+    font-size: 12px;
+    margin-left: auto;
+}
+
+#dimensions {
+    position: absolute;
+    top: 0;
+    left: 0;
+    background-color: rgba(47, 53, 66, 0.8);
+    color: white;
+    padding: 2px 6px;
+    font-size: 12px;
+    border-bottom-right-radius: 4px;
+    z-index: 1000;
+    pointer-events: none;
+    -webkit-app-region: no-drag;
+}
+
+#resize-handle {
+    position: absolute;
+    bottom: 0;
+    right: 0;
+    width: 15px;
+    height: 15px;
+    background-color: #ff4757;
+    cursor: se-resize;
+    z-index: 1001; /* Above controls */
+    -webkit-app-region: no-drag;
+    clip-path: polygon(100% 0, 100% 100%, 0 100%);
+}
